@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide Clock — Escape the Flooded Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f3e5c3' stroke='%23c9a227' stroke-width='4'/%3E%3Cpath d='M16 16V8M16 16l6 4' stroke='%2324383c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-card" viewBox="0 0 48 48">
+      <rect x="7" y="10" width="34" height="28" rx="3" fill="#f3e5c3" stroke="#8a6d2f" stroke-width="2"/>
+      <path d="M12 20h24M12 27h17M12 34h21" stroke="#31565a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="36" cy="33" r="5" fill="none" stroke="#b3402e" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="icon-oil" viewBox="0 0 48 48">
+      <path d="M18 42V24l6-9 12-7-2 6-8 6v22z" fill="#7d8b8f" stroke="#33484d" stroke-width="2"/>
+      <rect x="15" y="40" width="18" height="4" fill="#33484d"/>
+      <path d="M21 30h7" stroke="#f0c75e" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-crank" viewBox="0 0 48 48">
+      <circle cx="15" cy="33" r="7" fill="none" stroke="#c9a227" stroke-width="4"/>
+      <path d="M20 28L34 14h8" fill="none" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+      <rect x="38" y="8" width="6" height="14" rx="3" fill="#7a4a2b"/>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 48 48">
+      <circle cx="14" cy="14" r="8" fill="none" stroke="#e8c65a" stroke-width="5"/>
+      <path d="M20 20L40 40M33 33l7-2M28 28l6-1" stroke="#e8c65a" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 48 48">
+      <path d="M12 5h20l6 7v31H12z" fill="#efe3c8" stroke="#8a6d2f" stroke-width="2"/>
+      <path d="M17 18h15M17 25h15M17 32h10" stroke="#31565a" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 48 48">
+      <rect x="10" y="21" width="28" height="20" rx="4" fill="#c9a227" stroke="#6d5510" stroke-width="2"/>
+      <path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#d8dde0" stroke-width="5"/>
+      <circle cx="24" cy="30" r="4" fill="#33484d"/>
+      <path d="M24 30v6" stroke="#33484d" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="stage" aria-label="The Tide Clock escape room">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>THE TIDE CLOCK</h1>
+      <p>Escape the flooded workshop</p>
+    </div>
+    <div id="objective" role="status">
+      <span id="objective-label">OBJECTIVE</span>
+      <strong id="objective-text">Find a way into the tool cabinet.</strong>
+    </div>
+    <div id="hud">
+      <div class="hud-stat"><span>TIME</span><strong id="timer">00:00</strong></div>
+      <div class="hud-stat"><span>MOVES</span><strong id="moves">0</strong></div>
+      <button id="hint-button" type="button">Hint <span id="hint-count"></span></button>
+      <button id="sound-button" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </header>
+
+  <section id="room" aria-label="One flooded clockmaker workshop">
+    <div id="wall"></div>
+    <div id="wainscot"></div>
+    <div id="floor"></div>
+
+    <div id="window" aria-hidden="true">
+      <div id="moon"></div>
+      <div class="rain r1"></div><div class="rain r2"></div><div class="rain r3"></div>
+      <div class="rain r4"></div><div class="rain r5"></div><div class="rain r6"></div>
+      <div id="window-cross-v"></div><div id="window-cross-h"></div>
+    </div>
+
+    <button id="poster" class="hotspot" type="button" aria-label="Read the tide table poster">
+      <span class="poster-title">TIDE TABLE</span>
+      <span class="poster-row circled"><span>HIGH</span><strong>7:42</strong></span>
+      <span class="poster-row"><span>LOW</span><strong>1:18</strong></span>
+      <span class="poster-foot">mind the water,<br>mind the hour</span>
+    </button>
+
+    <div id="small-clocks" aria-hidden="true">
+      <div class="small-clock"><i class="hand hour h315"></i><i class="hand minute m15"></i><b>3:15</b></div>
+      <div class="small-clock"><i class="hand hour h628"></i><i class="hand minute m28"></i><b>6:28</b></div>
+      <div class="small-clock"><i class="hand hour h903"></i><i class="hand minute m03"></i><b>9:03</b></div>
+    </div>
+
+    <button id="big-clock" class="hotspot" type="button" aria-label="Inspect the big wall clock stopped at 11:47">
+      <span id="big-clock-face">
+        <i class="hand hour h1147"></i><i class="hand minute m47"></i><i class="pin"></i>
+      </span>
+      <span id="big-clock-plaque">11:47</span>
+    </button>
+
+    <div id="shelf" aria-hidden="true">
+      <span class="gear g1"></span><span class="gear g2"></span><span class="gear g3"></span>
+      <span class="jar"></span><span class="jar short"></span>
+    </div>
+
+    <button id="cabinet" class="hotspot" type="button" aria-label="Lock 1: tool cabinet with a three dial padlock">
+      <span class="cabinet-door left"></span>
+      <span class="cabinet-door right"></span>
+      <span id="cabinet-inside">
+        <svg class="inside-icon"><use href="#icon-crank"/></svg>
+        <span>crank handle</span>
+      </span>
+      <span id="cabinet-lock"><svg><use href="#icon-lock"/></svg></span>
+      <span class="plaque">LOCK 1 · CABINET DIALS</span>
+      <span class="lock-state" id="lock1-state">LOCKED</span>
+    </button>
+
+    <button id="desk" class="hotspot" type="button" aria-label="Search the work desk">
+      <span id="desk-top"></span>
+      <span id="desk-card"><svg><use href="#icon-card"/></svg></span>
+      <span id="desk-drawer"></span>
+      <span id="desk-oil"><svg><use href="#icon-oil"/></svg></span>
+      <span class="plaque desk-plaque">WORK DESK</span>
+    </button>
+
+    <button id="grandfather" class="hotspot" type="button" aria-label="Lock 2: grandfather clock with a crank socket">
+      <span id="gf-head">
+        <span id="gf-face"><i class="hand hour" id="gf-hour"></i><i class="hand minute" id="gf-minute"></i><i class="pin"></i></span>
+        <span id="gf-time">12:00</span>
+      </span>
+      <span id="gf-body">
+        <span id="pendulum"><i></i></span>
+        <span id="gf-socket"></span>
+        <span id="gf-key"><svg><use href="#icon-key"/></svg></span>
+      </span>
+      <span class="plaque">LOCK 2 · SET THE CLOCK</span>
+      <span class="lock-state" id="lock2-state">LOCKED</span>
+    </button>
+
+    <button id="door" class="hotspot" type="button" aria-label="Lock 3: workshop door with deadbolt and keypad">
+      <span id="door-light"></span>
+      <span id="door-panel">
+        <span id="door-window"></span>
+        <span id="deadbolt"></span>
+        <span id="door-knob"></span>
+        <span id="keypad-mini">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+      </span>
+      <span class="plaque">LOCK 3 · DOOR KEYPAD</span>
+      <span class="lock-state" id="lock3-state">LOCKED</span>
+    </button>
+
+    <div id="lamp" aria-hidden="true"><span></span></div>
+    <div id="water" aria-hidden="true">
+      <div id="reflection">11:47</div>
+      <div class="ripple rp1"></div><div class="ripple rp2"></div>
+      <div class="ripple rp3"></div><div class="ripple rp4"></div>
+    </div>
+    <div id="vignette" aria-hidden="true"></div>
+  </section>
+
+  <section id="inventory-bar" aria-label="Inventory">
+    <div id="inventory-label">INVENTORY<span>click an item, then where it belongs</span></div>
+    <div id="inventory"></div>
+    <p id="message" role="status" aria-live="polite">Rain on the roof. Water over your shoes. The tide is coming in — get out.</p>
+  </section>
+
+  <div id="panel-backdrop" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <button id="panel-close" type="button" aria-label="Close panel">×</button>
+      <p id="panel-kicker">LOCK 1</p>
+      <h2 id="panel-title">Tool cabinet</h2>
+      <div id="panel-body"></div>
+      <p id="panel-message" role="status"></p>
+    </section>
+  </div>
+
+  <div id="ending" hidden>
+    <div id="ending-card">
+      <p class="ending-kicker">THE TIDE TURNS</p>
+      <h2>You are out.</h2>
+      <p id="ending-story">Dawn over the harbour. Behind you, the workshop clocks start again — all of them, at once, an hour late and entirely unbothered.</p>
+      <div id="ending-stats"></div>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
